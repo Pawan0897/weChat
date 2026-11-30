@@ -27,8 +27,9 @@ export class ApiError extends Error {
 }
 
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
-  timeout: 20000,
+  baseURL: "https://instagram-aq9p.onrender.com",
+  // baseURL: "http://localhost:3000",
+  timeout: 120000,
 });
 
 http.interceptors.request.use((config) => {

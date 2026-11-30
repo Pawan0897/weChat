@@ -9,7 +9,7 @@ import Avatar from "../ui/Avatar";
 import { Loader } from "../ui/Loader";
 import Modal from "../ui/Modal";
 import OwnerActions from "./OwnerActions";
-
+import { imgUrl } from "../../lib/imageUrl";
 export default function PostDetailModal({ postId }) {
   const me = useSelector((s) => s.auth.user);
 
@@ -20,7 +20,11 @@ export default function PostDetailModal({ postId }) {
   });
 
   if (isLoading || !post) {
-    return <Modal bare title="Post"><Loader /></Modal>;
+    return (
+      <Modal bare title="Post">
+        <Loader />
+      </Modal>
+    );
   }
 
   const author = post.userId;
@@ -30,17 +34,30 @@ export default function PostDetailModal({ postId }) {
   return (
     <Modal bare wide title="Post">
       <div className="grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <img src={post.post} alt={post.caption || "Post"} className="max-h-[50vh] w-full bg-black object-contain md:max-h-[92vh]" />
+        <img
+          src={imgUrl(post.post)}
+          alt={post.caption || "Post"}
+          className="max-h-[50vh] w-full bg-black object-contain md:max-h-[92vh]"
+        />
 
         <div className="flex min-h-0 flex-col md:max-h-[92vh]">
           <header className="flex items-center gap-3 border-b border-line py-3 pl-4 pr-14">
             <Avatar name={name} size="sm" ring />
-            <p className="min-w-0 flex-1 truncate text-sm font-semibold">{name}</p>
+            <p className="min-w-0 flex-1 truncate text-sm font-semibold">
+              {name}
+            </p>
             {isMine && <OwnerActions postId={postId} />}
           </header>
 
           <p className="border-b border-line px-4 py-3 text-sm">
-            {post.caption ? <><span className="mr-1.5 font-semibold">{name}</span>{post.caption}</> : <span className="text-mute">No caption</span>}
+            {post.caption ? (
+              <>
+                <span className="mr-1.5 font-semibold">{name}</span>
+                {post.caption}
+              </>
+            ) : (
+              <span className="text-mute">No caption</span>
+            )}
           </p>
 
           <Comments postId={postId} />
@@ -48,7 +65,9 @@ export default function PostDetailModal({ postId }) {
           <footer className="space-y-1.5 border-t border-line px-4 py-3">
             <LikeButton postId={postId} />
             <LikeCount postId={postId} />
-            <p className="text-xs uppercase tracking-wide text-mute">{timeAgo(post.createdAt)}</p>
+            <p className="text-xs uppercase tracking-wide text-mute">
+              {timeAgo(post.createdAt)}
+            </p>
           </footer>
         </div>
       </div>
