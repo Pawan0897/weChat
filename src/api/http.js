@@ -27,8 +27,8 @@ export class ApiError extends Error {
 }
 
 export const http = axios.create({
-  baseURL: "https://instagram-aq9p.onrender.com",
-  // baseURL: "http://localhost:3000",
+  // baseURL: "https://instagram-aq9p.onrender.com",
+  baseURL: "http://localhost:3000",
   timeout: 120000,
 });
 

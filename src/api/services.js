@@ -90,3 +90,15 @@ export const followApi = {
 export const addressApi = {
   save: (body) => http.post(E.ADDRESS.SAVE, { ...body, number: Number(body.number) }),
 };
+
+// ***********************************8 reel >>>>>>>>>>>>>>>>>>>
+export const reelApi = {
+  // your own reels (page 1, 2, 3...)
+  list: (page = 1) => data(http.get("/reel", { params: { page, limit: 10 } })),
+
+  // upload a reel (form-data key: import_reel)
+  create: ({ file, caption }) => http.post("/reel", asForm({ import_reel: file, caption })),
+
+  // youtube shorts
+  shorts: (q, pageToken) => data(http.get("/reel/shorts", { params: { q, pageToken } })),
+};

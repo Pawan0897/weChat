@@ -19,6 +19,7 @@ import PeoplePage from "./pages/PeoplePage";
 import SettingsPage from "./pages/SettingsPage";
 import MessagesPage from "./pages/MessagesPage";
 import NotificationsPage from "./pages/NotificationsPage";
+import ShortsPage from "./pages/ShortsPage";
 
 export default function App() {
   const dispatch = useDispatch();
@@ -67,7 +68,9 @@ export default function App() {
             <p className="text-sm text-mute">Could not reach the server.</p>
             <div className="flex justify-center gap-2">
               <Button onClick={() => refetch()}>Retry</Button>
-              <Button light onClick={() => dispatch(logout())}>Log out</Button>
+              <Button light onClick={() => dispatch(logout())}>
+                Log out
+              </Button>
             </div>
           </div>
         ) : (
@@ -86,6 +89,7 @@ export default function App() {
         <Route path="people" element={<PeoplePage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="messages" element={<MessagesPage />} />
+        <Route path="/shorts" element={<ShortsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
