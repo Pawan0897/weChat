@@ -25,10 +25,13 @@ export class ApiError extends Error {
     this.data = data;
   }
 }
+// **************
+const API_URL = import.meta.env.PROD
+  ? "https://instagram-aq9p.onrender.com"   // live site on Vercel
+  : "http://localhost:3000";                // npm run dev on your PC
 
 export const http = axios.create({
-  // baseURL: "https://instagram-aq9p.onrender.com",
-  baseURL: "http://localhost:3000",
+  baseURL: API_URL,
   timeout: 120000,
 });
 
